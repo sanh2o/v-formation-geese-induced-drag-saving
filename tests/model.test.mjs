@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { inducedSaving, totalDragRatio, rangeMultiple } from '../web/js/model.js';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const data = JSON.parse(fs.readFileSync(path.join(root, 'web/data/study.json'), 'utf8'));
+
+test('solo bird gets 0 induced saving', () => assert.equal(inducedSaving(1), 0));
+test('solo bird range multiple = 1.0', () => assert.equal(rangeMultiple(1), 1));
+test('25 birds achieve ~+60-75% range', () => { const r = rangeMultiple(25); assert.ok(r > 1.55 && r < 1.8); });
+test('saving increases monotonically with flock size', () => assert.ok(inducedSaving(25) > inducedSaving(9) && inducedSaving(9) > inducedSaving(3)));
+test('drag ratio strictly drops with flock size', () => assert.ok(totalDragRatio(25) < totalDragRatio(5)));
+test('range multiple rises with induced drag share', () => assert.ok(rangeMultiple(25, 0.75) > rangeMultiple(25, 0.4)));
+test('zero induced share gives no range bonus', () => assert.equal(rangeMultiple(25, 0), 1));
+test('drag ratio stays positive', () => assert.ok(totalDragRatio(100, 0.9, 0.9) >= 0.25));
+test('5 birds already beat 1.35x', () => assert.ok(rangeMultiple(5) > 1.35));
+test('3 birds beat solo by >20%', () => assert.ok(rangeMultiple(3) > 1.2));
+test('flocks sorted ascending', () => { for (let i = 0; i < 6; i++) assert.ok(data.flocks[i] < data.flocks[i + 1]); });
+test('dataset has 7 flock sizes', () => assert.equal(data.flocks.length, 7));

@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Why Geese Fly in a V-Formation</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #416</div>
+  <h1>How Why Geese Fly in a V-Formation is computed</h1>
+  <p class="thesis">Parameterized induced-drag saving model reproducing the classic Lissaman–Shollenberger (1970) optimal V-formation range curve (1 → 25 → ∞ birds, 50% induced / 50% parasitic drag split baseline).</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">Induced_saving(N) = s_max · (1 − 1 / N^0.78)   [idealized wingtip overlap, s_max ≈ 0.72]<br>Total_drag_ratio(N) = 1 − f_ind · Induced_saving(N)   [where f_ind = induced drag share]<br>Range_multiple(N) = 1 / Total_drag_ratio(N)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Lissaman &amp; Shollenberger (1970), Science 168:1003:</strong> Formation flight of birds — theoretical +71% range for 25 geese at optimal spacing.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Real flocks fly slightly sub-optimal spacing in turbulence; empirical heart-rate savings (Weimerskirch 2001) average ~11–14% rather than the 71% theoretical ideal.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "+71% range", "brandSub": "V-Formation Upwash", "repo": "https://github.com/sanh2o/v-formation-geese-induced-drag-saving", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>
